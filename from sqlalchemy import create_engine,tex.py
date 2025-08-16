@@ -7,10 +7,9 @@ import pandas as pd
 # Sql- Configuration ===
 
 conn = create_engine("mysql+pymysql://root:123456@127.0.0.1/cars")
-target = create_engine("mysql+pymysql://root:123456@127.0.0.1/")
 target1 = create_engine("mysql+pymysql://root:123456@127.0.0.1/myyy")
 
-mycursor = target.connect()
+mycursor = target1.connect()
 
 try:
     def read_data():
@@ -51,13 +50,6 @@ except Exception as e:
 
 
 try:
-    def database(name):
-        mycursor.execute(text("CREATE DATABASE "+name))
-        mycursor.commit()
-except Exception as e:
-    raise e
-
-try:
     def to_sql(final):
         final.to_sql(name="cars",con=target1,if_exists="replace")
 
@@ -71,7 +63,6 @@ def obj():
     car,insurance,owners,sales,services = read_data()
     final = merging(car,insurance,owners,sales,services)
     final = preprocessing(final)
-    name = database(name="myyy")
     nn = to_sql(final)
 
 
